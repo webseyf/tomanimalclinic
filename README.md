@@ -1,8 +1,8 @@
-# TOM Animal Clinic (`tomanimalclinic.et`)
+# TOM Animal Clinic (`tomanimalclinic.com.et`)
 
 Bilingual (English & Amharic) static commercial website for **TOM Animal Clinic** in CMC, Addis Ababa, Ethiopia.
 
-- **Primary Domain:** `https://tomanimalclinic.et/`
+- **Primary Domain:** `https://tomanimalclinic.com.et/`
 - **Companion Legacy Website:** `https://tomvetclinic.com/` (untouched; linked naturally for brand continuity)
 - **Production Output:** `dist/` (100% static HTML5, minified Tailwind CSS, vanilla JS, optimized WebP images — no Node.js, PHP, or MySQL required at runtime)
 
@@ -88,5 +88,5 @@ Before final launch, confirm the following with the clinic owner:
 1. **Exact street/landmark & Google Maps pin coordinates** in CMC, Addis Ababa (currently linked to a general CMC search query).
 2. **Veterinarian names, qualifications, and genuine clinic photos** if a dedicated Veterinary Team section or real clinic interior photos are desired later.
 3. **Working hours confirmation** (currently listed conservatively as `Daily: 8:00 AM – 6:00 PM` based on consistent information from `tomvetclinic.com`).
-4. **GA4 & Google Search Console IDs** once properties are created for `tomanimalclinic.et`.
+4. **GA4 & Google Search Console IDs** once properties are created for `tomanimalclinic.com.et`.
 

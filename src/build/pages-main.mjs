@@ -325,8 +325,8 @@ export function buildAboutPage(lang) {
           <p>
             ${
               isAm
-                ? `ይህ ድረ-ገጽ (tomanimalclinic.et) እና ቀዳሚው ድረ-ገጻችን <a href="${SITE.legacyDomain}/" target="_blank" rel="noopener" class="text-teal-700 font-semibold underline">tomvetclinic.com</a> ሁለቱም በሲኤምሲ፣ አዲስ አበባ የሚገኘውን አንዱን ክሊኒካችንን የሚወክሉ ሲሆን አንድ ዓይነት የስልክ (${SITE.phoneDisplay}) እና የኢሜይል (${SITE.email}) አድራሻ ይጠቀማሉ።`
-                : `Both <strong>tomanimalclinic.et</strong> and our existing website <a href="${SITE.legacyDomain}/" target="_blank" rel="noopener" class="text-teal-700 font-semibold underline">tomvetclinic.com</a> represent the same veterinary clinic in CMC, Addis Ababa, sharing the same phone number (${SITE.phoneDisplay}) and email (${SITE.email}).`
+                ? `ይህ ድረ-ገጽ (tomanimalclinic.com.et) እና ቀዳሚው ድረ-ገጻችን <a href="${SITE.legacyDomain}/" target="_blank" rel="noopener" class="text-teal-700 font-semibold underline">tomvetclinic.com</a> ሁለቱም በሲኤምሲ፣ አዲስ አበባ የሚገኘውን አንዱን ክሊኒካችንን የሚወክሉ ሲሆን አንድ ዓይነት የስልክ (${SITE.phoneDisplay}) እና የኢሜይል (${SITE.email}) አድራሻ ይጠቀማሉ።`
+                : `Both <strong>tomanimalclinic.com.et</strong> and our existing website <a href="${SITE.legacyDomain}/" target="_blank" rel="noopener" class="text-teal-700 font-semibold underline">tomvetclinic.com</a> represent the same veterinary clinic in CMC, Addis Ababa, sharing the same phone number (${SITE.phoneDisplay}) and email (${SITE.email}).`
             }
           </p>
         </div>

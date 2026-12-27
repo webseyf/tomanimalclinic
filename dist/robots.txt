@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tomanimalclinic.et/sitemap.xml
+Sitemap: https://tomanimalclinic.com.et/sitemap.xml

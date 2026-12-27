@@ -2,7 +2,7 @@ export const SITE = {
   brandNameEn: 'TOM Animal Clinic',
   brandNameAm: 'ቶም የእንስሳት ሕክምና ክሊኒክ',
   legacyName: 'Tom Vet Clinic',
-  domain: 'https://tomanimalclinic.et',
+  domain: 'https://tomanimalclinic.com.et',
   legacyDomain: 'https://tomvetclinic.com',
   phoneDisplay: '0916 707 093',
   phoneInternational: '+251 91 670 7093',
