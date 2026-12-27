@@ -35,7 +35,7 @@ export function buildHomePage() {
     vaccination: '/assets/images/vaccination-care-800.webp',
     surgery: '/assets/images/facility-surgery-800.webp',
     grooming: '/assets/images/grooming-care-800.webp',
-    'home-visits': '/assets/images/hero-vet-800.webp',
+    'home-visits': '/assets/images/legacy-clinic-800.webp',
     'reproductive-care': '/assets/images/cat-care-800.webp',
   };
 
@@ -178,8 +178,15 @@ export function buildHomePage() {
           </div>
 
           <div class="lg:col-span-6">
-            <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200/80 bg-slate-100 aspect-[16/10]">
-              <img src="/assets/images/hero-vet-1200.webp" alt="Ethiopian veterinarian examining a puppy at TOM Animal Clinic in CMC, Addis Ababa" width="1200" height="675" fetchpriority="high" class="h-full w-full object-cover">
+            <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200/80 bg-navy-950 aspect-[4/3] sm:aspect-[16/11]">
+              <video id="hero-video" autoplay muted loop playsinline poster="/assets/videos/tomvet-1-poster.webp" class="h-full w-full object-cover">
+                <source src="/assets/videos/tomvet-1.mp4" type="video/mp4">
+              </video>
+              <button id="hero-video-mute-btn" type="button" aria-pressed="false" aria-label="Unmute video" class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-navy-950/80 backdrop-blur-sm px-3.5 py-1.5 text-xs font-semibold text-white border border-white/20 hover:bg-navy-900 transition-colors cursor-pointer">
+                <svg id="hero-icon-muted" class="h-4 w-4 text-teal-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+                <svg id="hero-icon-unmuted" class="hidden h-4 w-4 text-teal-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                <span id="hero-video-mute-label">Unmute</span>
+              </button>
             </div>
           </div>
         </div>
@@ -219,8 +226,33 @@ export function buildHomePage() {
       </div>
     </section>
 
+    <!-- TikTok Video Showcase (Section 2 - Real Clinic Videos) -->
+    ${
+      videoCards
+        ? `<section class="section-padding bg-white border-b border-slate-200/70">
+      <div class="container-site">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <span class="block text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">ከክሊኒካችን በቪዲዮ • Real Care in Action</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 mb-2">
+              See Our Team Caring for Pets in Addis Ababa
+            </h2>
+            <p class="text-slate-600">
+              Real clinic moments and pet care tips from our TikTok (<a href="${SITE.tiktokUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-semibold hover:underline">${SITE.tiktokHandle}</a>).
+            </p>
+          </div>
+          <a href="${SITE.tiktokUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs">Follow ${SITE.tiktokHandle}</a>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          ${videoCards}
+        </div>
+      </div>
+    </section>`
+        : ''
+    }
+
     <!-- Core Services -->
-    <section class="section-padding bg-white">
+    <section class="section-padding bg-slate-50">
       <div class="container-site">
         <div class="max-w-2xl mb-10">
           <span class="block text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">አገልግሎቶቻችን • Our Veterinary Services</span>
@@ -238,7 +270,7 @@ export function buildHomePage() {
     </section>
 
     <!-- Clinic Facilities Gallery (Uploaded Real Facility Photos) -->
-    <section id="facilities" class="section-padding bg-slate-50 border-y border-slate-200/70">
+    <section id="facilities" class="section-padding bg-white border-y border-slate-200/70">
       <div class="container-site">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div class="max-w-2xl">
@@ -257,31 +289,6 @@ export function buildHomePage() {
         </div>
       </div>
     </section>
-
-    <!-- TikTok Video Showcase -->
-    ${
-      videoCards
-        ? `<section class="section-padding bg-white">
-      <div class="container-site">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
-          <div class="max-w-2xl">
-            <span class="block text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">ከክሊኒካችን በቪዲዮ • Real Care in Action</span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 mb-2">
-              See Our Team Caring for Pets in Addis Ababa
-            </h2>
-            <p class="text-slate-600">
-              Short educational clips and real clinic moments from our TikTok community (<a href="${SITE.tiktokUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-semibold hover:underline">${SITE.tiktokHandle}</a>).
-            </p>
-          </div>
-          <a href="${SITE.tiktokUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs">Follow ${SITE.tiktokHandle}</a>
-        </div>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          ${videoCards}
-        </div>
-      </div>
-    </section>`
-        : ''
-    }
 
     <!-- Pet Supplies Banner -->
     <section class="py-12 bg-slate-50 border-y border-slate-200/70">

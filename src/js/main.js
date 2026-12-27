@@ -23,6 +23,29 @@
     });
   }
 
+  // Hero video mute/unmute toggle
+  var heroVideo = document.getElementById('hero-video');
+  var muteBtn = document.getElementById('hero-video-mute-btn');
+  var muteLabel = document.getElementById('hero-video-mute-label');
+  var iconMuted = document.getElementById('hero-icon-muted');
+  var iconUnmuted = document.getElementById('hero-icon-unmuted');
+
+  if (heroVideo && muteBtn) {
+    muteBtn.addEventListener('click', function () {
+      heroVideo.muted = !heroVideo.muted;
+      var isMuted = heroVideo.muted;
+      muteBtn.setAttribute('aria-pressed', String(!isMuted));
+      muteBtn.setAttribute('aria-label', isMuted ? 'Unmute video' : 'Mute video');
+      if (muteLabel) {
+        muteLabel.textContent = isMuted ? 'Unmute' : 'Mute';
+      }
+      if (iconMuted && iconUnmuted) {
+        iconMuted.classList.toggle('hidden', !isMuted);
+        iconUnmuted.classList.toggle('hidden', isMuted);
+      }
+    });
+  }
+
   // Track high-intent conversion clicks for GA4 (when gtag is configured)
   function trackEvent(eventName, params) {
     if (typeof window.gtag === 'function') {
@@ -56,4 +79,3 @@
     }
   });
 })();
-

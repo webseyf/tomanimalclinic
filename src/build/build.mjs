@@ -103,13 +103,14 @@ ${urlEntries.join('\n')}
 `;
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemapXml, 'utf8');
 
-// 6. Generate robots.txt
+// 6. Generate robots.txt and CNAME for GitHub Pages
 const robotsTxt = `User-agent: *
 Allow: /
 
 Sitemap: ${SITE.domain}/sitemap.xml
 `;
 fs.writeFileSync(path.join(DIST, 'robots.txt'), robotsTxt, 'utf8');
+fs.writeFileSync(path.join(DIST, 'CNAME'), 'tomanimalclinic.com.et\n', 'utf8');
 
 // 7. Generate Apache .htaccess for Plesk
 const htaccess = `# TOM Animal Clinic - Static Site Apache Rules for Plesk
