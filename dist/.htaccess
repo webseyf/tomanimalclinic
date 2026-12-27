@@ -9,6 +9,7 @@ ErrorDocument 404 /404.html
   ExpiresActive On
   ExpiresByType image/webp "access plus 6 months"
   ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType video/mp4 "access plus 1 month"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
 </IfModule>

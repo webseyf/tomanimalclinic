@@ -1,4 +1,4 @@
-import { SITE, NAV_EN, NAV_AM } from './site-config.mjs';
+import { SITE, NAV_ITEMS } from './site-config.mjs';
 
 export function escapeHtml(str = '') {
   return String(str)
@@ -23,16 +23,15 @@ function buildAnalyticsSnippet() {
   </script>`;
 }
 
-function buildClinicJsonLd(lang) {
-  const isAm = lang === 'am';
+function buildClinicJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'VeterinaryCare',
-    name: isAm ? `${SITE.brandNameAm} (${SITE.brandNameEn})` : SITE.brandNameEn,
+    name: `${SITE.brandName} (${SITE.brandNameAm})`,
     alternateName: SITE.legacyName,
-    url: isAm ? `${SITE.domain}/am/` : `${SITE.domain}/`,
-    logo: `${SITE.domain}/assets/logo.svg`,
-    image: `${SITE.domain}/assets/images/hero-vet-1200.webp`,
+    url: `${SITE.domain}/`,
+    logo: `${SITE.domain}/assets/images/legacy-logo.webp`,
+    image: `${SITE.domain}/assets/images/facility-surgery-1200.webp`,
     telephone: '+251916707093',
     email: SITE.email,
     address: {
@@ -49,33 +48,23 @@ function buildClinicJsonLd(lang) {
         closes: '18:00',
       },
     ],
-    sameAs: [SITE.legacyDomain + '/'],
+    sameAs: [SITE.legacyDomain + '/', SITE.tiktokUrl],
   };
 }
 
 export function renderPage({
-  lang = 'en',
   path = '/',
-  altPath = '/am/',
   title,
   description,
-  ogImage = '/assets/images/hero-vet-1200.webp',
+  ogImage = '/assets/images/facility-surgery-1200.webp',
   ogType = 'website',
   noindex = false,
   breadcrumbs = [],
   extraJsonLd = [],
   content = '',
 }) {
-  const isAm = lang === 'am';
-  const navItems = isAm ? NAV_AM : NAV_EN;
   const canonicalUrl = `${SITE.domain}${path}`;
-  const enUrl = isAm ? `${SITE.domain}${altPath}` : `${SITE.domain}${path}`;
-  const amUrl = isAm ? `${SITE.domain}${path}` : `${SITE.domain}${altPath}`;
-  const switchHref = altPath;
-  const switchLabel = isAm ? 'English' : 'አማርኛ';
-  const switchAria = isAm ? 'Switch language to English' : 'ቋንቋውን ወደ አማርኛ ቀይር';
-
-  const jsonLdBlocks = [buildClinicJsonLd(lang)];
+  const jsonLdBlocks = [buildClinicJsonLd()];
 
   if (breadcrumbs.length > 0) {
     jsonLdBlocks.push({
@@ -98,23 +87,19 @@ export function renderPage({
     ? `<meta name="google-site-verification" content="${escapeHtml(SITE.gscVerification)}">`
     : `<!-- Google Search Console: Add verification token in src/build/site-config.mjs if using meta-tag verification -->`;
 
-  const navLinksHtml = navItems
-    .map((item) => {
-      const isActive = path === item.href || (item.href !== '/' && item.href !== '/am/' && path.startsWith(item.href));
-      return `<a href="${item.href}" class="px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-        isActive ? 'text-teal-700 bg-teal-50' : 'text-slate-700 hover:text-navy-900 hover:bg-slate-100'
-      }">${escapeHtml(item.label)}</a>`;
-    })
-    .join('\n          ');
+  const navLinksHtml = NAV_ITEMS.map((item) => {
+    const isActive = path === item.href || (item.href !== '/' && path.startsWith(item.href));
+    return `<a href="${item.href}" class="px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+      isActive ? 'text-teal-700 bg-teal-50' : 'text-slate-700 hover:text-navy-900 hover:bg-slate-100'
+    }">${escapeHtml(item.label)}</a>`;
+  }).join('\n          ');
 
-  const mobileNavLinksHtml = navItems
-    .map((item) => {
-      const isActive = path === item.href || (item.href !== '/' && item.href !== '/am/' && path.startsWith(item.href));
-      return `<a href="${item.href}" class="block rounded-lg px-3 py-2.5 text-base font-medium ${
-        isActive ? 'bg-teal-50 text-teal-700' : 'text-slate-800 hover:bg-slate-50'
-      }">${escapeHtml(item.label)}</a>`;
-    })
-    .join('\n          ');
+  const mobileNavLinksHtml = NAV_ITEMS.map((item) => {
+    const isActive = path === item.href || (item.href !== '/' && path.startsWith(item.href));
+    return `<a href="${item.href}" class="block rounded-lg px-3 py-2.5 text-base font-medium ${
+      isActive ? 'bg-teal-50 text-teal-700' : 'text-slate-800 hover:bg-slate-50'
+    }">${escapeHtml(item.label)}</a>`;
+  }).join('\n          ');
 
   const breadcrumbHtml =
     breadcrumbs.length > 0
@@ -135,7 +120,7 @@ export function renderPage({
       : '';
 
   return `<!DOCTYPE html>
-<html lang="${lang}" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -145,17 +130,14 @@ export function renderPage({
   ${gscMeta}
 
   <link rel="canonical" href="${canonicalUrl}">
-  <link rel="alternate" hreflang="en" href="${enUrl}">
-  <link rel="alternate" hreflang="am" href="${amUrl}">
-  <link rel="alternate" hreflang="x-default" href="${enUrl}">
 
   <meta property="og:type" content="${ogType}">
-  <meta property="og:site_name" content="${escapeHtml(SITE.brandNameEn)}">
+  <meta property="og:site_name" content="${escapeHtml(SITE.brandName)}">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:image" content="${SITE.domain}${ogImage}">
-  <meta property="og:locale" content="${isAm ? 'am_ET' : 'en_US'}">
+  <meta property="og:locale" content="en_ET">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
@@ -173,7 +155,7 @@ export function renderPage({
 </head>
 <body class="min-h-screen flex flex-col bg-white text-slate-800 pb-16 lg:pb-0">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white">
-    ${isAm ? 'ወደ ዋናው ይዘት ይሂዱ' : 'Skip to main content'}
+    Skip to main content
   </a>
 
   <!-- Top Utility Bar -->
@@ -182,20 +164,20 @@ export function renderPage({
       <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
         <span class="inline-flex items-center gap-1.5">
           <svg class="h-3.5 w-3.5 text-teal-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span>${isAm ? SITE.locationAm : SITE.locationEn}</span>
+          <span><strong class="text-teal-300 font-semibold">ሰላም!</strong> ${SITE.location}</span>
         </span>
         <span class="hidden sm:inline-flex items-center gap-1.5 text-slate-300">
           <svg class="h-3.5 w-3.5 text-teal-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>${isAm ? SITE.hoursAm : SITE.hoursEn}</span>
+          <span>${SITE.hours}</span>
         </span>
       </div>
       <div class="flex items-center gap-4">
+        <a href="${SITE.tiktokUrl}" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1 text-xs text-slate-300 hover:text-teal-300 transition-colors">
+          <span>TikTok ${SITE.tiktokHandle}</span>
+        </a>
         <a href="${SITE.phoneHref}" data-track-location="topbar" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-teal-300 transition-colors">
           <svg class="h-3.5 w-3.5 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-          <span>${SITE.phoneDisplay}</span>
-        </a>
-        <a href="${switchHref}" aria-label="${switchAria}" class="rounded border border-slate-700 bg-navy-900 px-2.5 py-0.5 text-xs font-semibold text-teal-300 hover:border-teal-500 hover:text-white transition-colors">
-          ${switchLabel}
+          <span>ይደውሉ ${SITE.phoneDisplay}</span>
         </a>
       </div>
     </div>
@@ -204,32 +186,32 @@ export function renderPage({
   <!-- Main Header -->
   <header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
     <div class="container-site flex h-16 sm:h-18 items-center justify-between gap-4">
-      <a href="${isAm ? '/am/' : '/'}" class="flex items-center gap-3 shrink-0">
-        <img src="/assets/logo.svg" alt="${escapeHtml(SITE.brandNameEn)}" width="40" height="40" class="h-10 w-10">
+      <a href="/" class="flex items-center gap-3 shrink-0">
+        <img src="/assets/images/legacy-logo.webp" alt="${escapeHtml(SITE.brandName)}" width="42" height="42" class="h-10 w-10 object-contain rounded-lg bg-navy-50 p-0.5">
         <div class="leading-tight">
-          <span class="block font-display text-base sm:text-lg font-bold text-navy-900">${isAm ? SITE.brandNameAm : SITE.brandNameEn}</span>
-          <span class="block text-[11px] font-medium text-teal-700">${isAm ? 'ሲኤምሲ፣ አዲስ አበባ' : 'CMC, Addis Ababa'}</span>
+          <span class="block font-display text-base sm:text-lg font-bold text-navy-900">${SITE.brandName}</span>
+          <span class="block text-[11px] font-medium text-teal-700">የእንስሳት ሕክምና • ${SITE.locationAm}</span>
         </div>
       </a>
 
-      <nav aria-label="${isAm ? 'ዋና ማውጫ' : 'Primary Navigation'}" class="hidden lg:flex items-center gap-1">
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
         ${navLinksHtml}
       </nav>
 
-      <div class="hidden lg:flex items-center gap-3">
+      <div class="hidden lg:flex items-center gap-2.5">
         <a href="${SITE.whatsappHref}" target="_blank" rel="noopener noreferrer" data-track-location="header" class="btn-outline py-2 px-3.5 text-xs">
-          ${isAm ? 'ዋትስአፕ' : 'WhatsApp'}
+          WhatsApp
         </a>
         <a href="${SITE.phoneHref}" data-track-location="header" class="btn-primary py-2 px-4 text-xs">
-          ${isAm ? 'አሁን ይደውሉ' : 'Call Clinic'}
+          Call ${SITE.phoneDisplay}
         </a>
       </div>
 
       <div class="flex items-center gap-2 lg:hidden">
-        <a href="${switchHref}" aria-label="${switchAria}" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-navy-900">
-          ${switchLabel}
+        <a href="${SITE.phoneHref}" data-track-location="header_mobile" class="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white">
+          Call
         </a>
-        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${isAm ? 'ማውጫ ክፈት' : 'Toggle navigation menu'}" class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-navy-900 hover:bg-slate-100">
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-navy-900 hover:bg-slate-100">
           <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
           <svg id="menu-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -238,11 +220,11 @@ export function renderPage({
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white">
-      <nav aria-label="${isAm ? 'የሞባይል ማውጫ' : 'Mobile Navigation'}" class="container-site py-4 space-y-1">
+      <nav aria-label="Mobile Navigation" class="container-site py-4 space-y-1">
         ${mobileNavLinksHtml}
         <div class="pt-4 mt-3 border-t border-slate-100 grid grid-cols-2 gap-3">
-          <a href="${SITE.phoneHref}" data-track-location="mobile_menu" class="btn-primary text-center">${isAm ? 'ይደውሉ' : 'Call Now'}</a>
-          <a href="${SITE.whatsappHref}" target="_blank" rel="noopener noreferrer" data-track-location="mobile_menu" class="btn-outline text-center">${isAm ? 'ዋትስአፕ' : 'WhatsApp'}</a>
+          <a href="${SITE.phoneHref}" data-track-location="mobile_menu" class="btn-primary text-center">Call Now (ይደውሉ)</a>
+          <a href="${SITE.whatsappHref}" target="_blank" rel="noopener noreferrer" data-track-location="mobile_menu" class="btn-outline text-center">WhatsApp</a>
         </div>
       </nav>
     </div>
@@ -260,51 +242,50 @@ export function renderPage({
       <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div class="flex items-center gap-3 mb-4">
-            <img src="/assets/logo.svg" alt="${escapeHtml(SITE.brandNameEn)}" width="36" height="36" class="h-9 w-9">
-            <span class="font-display text-lg font-bold text-white">${isAm ? SITE.brandNameAm : SITE.brandNameEn}</span>
+            <img src="/assets/images/legacy-logo.webp" alt="${escapeHtml(SITE.brandName)}" width="40" height="40" class="h-10 w-10 object-contain rounded-lg bg-white p-0.5">
+            <div>
+              <span class="block font-display text-lg font-bold text-white">${SITE.brandName}</span>
+              <span class="block text-xs text-teal-400">${SITE.brandNameAm}</span>
+            </div>
           </div>
           <p class="text-sm text-slate-400 leading-relaxed mb-4">
-            ${
-              isAm
-                ? 'በሲኤምሲ፣ አዲስ አበባ ለውሾች፣ ለድመቶች እና ለሌሎች የቤት እንስሳት አስተማማኝ እና ርኅራኄ የተሞላበት የእንስሳት ሕክምና አገልግሎት።'
-                : 'Compassionate, reliable veterinary care for dogs, cats, birds, and small companion animals in CMC, Addis Ababa.'
-            }
+            Compassionate, diagnostic-backed veterinary care for dogs, cats, birds, and small pets in CMC, Addis Ababa.
           </p>
           <p class="text-xs text-slate-400">
-            ${isAm ? 'ቀዳሚ ድረ-ገጻችንን ይጎብኙ፡' : 'Also visit our companion site:'}
+            Also visit our companion site:
             <a href="${SITE.legacyDomain}/" target="_blank" rel="noopener" class="text-teal-400 hover:text-teal-300 underline underline-offset-2">tomvetclinic.com</a>
           </p>
         </div>
 
         <div>
-          <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">${isAm ? 'አገልግሎቶች' : 'Veterinary Services'}</h3>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">አገልግሎቶች • Services</h3>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="${isAm ? '/am/services/consultations/' : '/services/consultations/'}" class="hover:text-teal-300 transition-colors">${isAm ? 'ምርመራ እና ሕክምና' : 'Consultations & Medical Care'}</a></li>
-            <li><a href="${isAm ? '/am/services/vaccination/' : '/services/vaccination/'}" class="hover:text-teal-300 transition-colors">${isAm ? 'ክትባት እና መከላከያ' : 'Vaccination & Preventive Care'}</a></li>
-            <li><a href="${isAm ? '/am/services/surgery/' : '/services/surgery/'}" class="hover:text-teal-300 transition-colors">${isAm ? 'ቀዶ ሕክምና እና ቁስል እንክብካቤ' : 'Surgery & Wound Care'}</a></li>
-            <li><a href="${isAm ? '/am/services/grooming/' : '/services/grooming/'}" class="hover:text-teal-300 transition-colors">${isAm ? 'የቤት እንስሳት ጽዳት (Grooming)' : 'Pet Grooming & Hygiene'}</a></li>
-            <li><a href="${isAm ? '/am/services/home-visits/' : '/services/home-visits/'}" class="hover:text-teal-300 transition-colors">${isAm ? 'የቤት ለቤት ሕክምና' : 'Home-to-Home Visits'}</a></li>
-            <li><a href="${isAm ? '/am/services/reproductive-care/' : '/services/reproductive-care/'}" class="hover:text-teal-300 transition-colors">${isAm ? 'የመራቢያ ጤና አገልግሎት' : 'Reproductive Care'}</a></li>
+            <li><a href="/services/consultations/" class="hover:text-teal-300 transition-colors">Consultations & Diagnostics</a></li>
+            <li><a href="/services/vaccination/" class="hover:text-teal-300 transition-colors">Vaccination & Prevention</a></li>
+            <li><a href="/services/surgery/" class="hover:text-teal-300 transition-colors">Surgery & Wound Care</a></li>
+            <li><a href="/services/grooming/" class="hover:text-teal-300 transition-colors">Pet Grooming & Hygiene</a></li>
+            <li><a href="/services/home-visits/" class="hover:text-teal-300 transition-colors">Home-to-Home Visits (የቤት ለቤት)</a></li>
+            <li><a href="/services/reproductive-care/" class="hover:text-teal-300 transition-colors">Reproductive Care</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">${isAm ? 'ጠቃሚ መረጃዎች' : 'Clinic & Resources'}</h3>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">ክሊኒክ • Clinic & Guides</h3>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="${isAm ? '/am/about/' : '/about/'}" class="hover:text-teal-300 transition-colors">${isAm ? 'ስለ እኛ' : 'About Us'}</a></li>
-            <li><a href="${isAm ? '/am/supplies/' : '/supplies/'}" class="hover:text-teal-300 transition-colors">${isAm ? 'የቤት እንስሳት ምግብ እና ቁሳቁሶች' : 'Pet Supplies & Nutrition'}</a></li>
-            <li><a href="${isAm ? '/am/guides/' : '/guides/'}" class="hover:text-teal-300 transition-colors">${isAm ? 'የቤት እንስሳት ጤና መመሪያዎች' : 'Pet Care Guides'}</a></li>
-            <li><a href="${isAm ? '/am/contact/' : '/contact/'}" class="hover:text-teal-300 transition-colors">${isAm ? 'ያግኙን እና አቅጣጫ' : 'Contact & Directions'}</a></li>
-            <li><a href="${switchHref}" class="text-teal-400 hover:text-teal-300 transition-colors">${isAm ? 'English Version' : 'በአማርኛ ይመልከቱ (Amharic)'}</a></li>
+            <li><a href="/about/" class="hover:text-teal-300 transition-colors">About Us (ስለ እኛ)</a></li>
+            <li><a href="/supplies/" class="hover:text-teal-300 transition-colors">Pet Supplies & Nutrition</a></li>
+            <li><a href="/guides/" class="hover:text-teal-300 transition-colors">Pet Care Guides (መመሪያዎች)</a></li>
+            <li><a href="/contact/" class="hover:text-teal-300 transition-colors">Contact & Directions (ያግኙን)</a></li>
+            <li><a href="${SITE.tiktokUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300 transition-colors">TikTok ${SITE.tiktokHandle}</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">${isAm ? 'አድራሻ እና ሰዓት' : 'Contact & Hours'}</h3>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">ያግኙን • Contact & Hours</h3>
           <ul class="space-y-3 text-sm">
             <li class="flex items-start gap-2.5">
               <svg class="h-4 w-4 text-teal-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <span>${isAm ? SITE.locationAm : SITE.locationEn}</span>
+              <span>${SITE.location} (${SITE.locationAm})</span>
             </li>
             <li class="flex items-start gap-2.5">
               <svg class="h-4 w-4 text-teal-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
@@ -316,15 +297,15 @@ export function renderPage({
             </li>
             <li class="flex items-start gap-2.5">
               <svg class="h-4 w-4 text-teal-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span>${isAm ? SITE.hoursAm : SITE.hoursEn}</span>
+              <span>${SITE.hours}</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div class="mt-10 pt-8 border-t border-navy-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-        <p>&copy; ${new Date().getFullYear()} ${isAm ? SITE.brandNameAm : SITE.brandNameEn}. ${isAm ? 'መብቱ በሕግ የተጠበቀ ነው።' : 'All rights reserved.'}</p>
-        <p>${isAm ? 'ሲኤምሲ፣ አዲስ አበባ፣ ኢትዮጵያ' : 'CMC, Addis Ababa, Ethiopia'}</p>
+        <p>&copy; ${new Date().getFullYear()} ${SITE.brandName} (${SITE.brandNameAm}). All rights reserved.</p>
+        <p>CMC, Addis Ababa, Ethiopia</p>
       </div>
     </div>
   </footer>
@@ -334,13 +315,13 @@ export function renderPage({
     <div class="grid grid-cols-3 gap-2">
       <a href="${SITE.phoneHref}" data-track-location="sticky_mobile" class="flex items-center justify-center gap-1.5 rounded-lg bg-teal-600 py-2.5 text-xs font-semibold text-white">
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-        <span>${isAm ? 'ይደውሉ' : 'Call'}</span>
+        <span>ይደውሉ (Call)</span>
       </a>
       <a href="${SITE.whatsappHref}" target="_blank" rel="noopener noreferrer" data-track-location="sticky_mobile" class="flex items-center justify-center gap-1.5 rounded-lg bg-navy-900 py-2.5 text-xs font-semibold text-white">
-        <span>${isAm ? 'ዋትስአፕ' : 'WhatsApp'}</span>
+        <span>WhatsApp</span>
       </a>
       <a href="${SITE.mapsHref}" target="_blank" rel="noopener noreferrer" data-track-location="sticky_mobile" class="flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white py-2.5 text-xs font-semibold text-navy-900">
-        <span>${isAm ? 'አቅጣጫ' : 'Directions'}</span>
+        <span>አቅጣጫ (Map)</span>
       </a>
     </div>
   </div>
@@ -349,4 +330,3 @@ export function renderPage({
 </body>
 </html>`;
 }
-

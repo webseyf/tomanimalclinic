@@ -32,6 +32,7 @@ function writeRoute(routePath, html) {
 }
 
 function copyDir(src, dest) {
+  if (!fs.existsSync(src)) return;
   ensureDir(dest);
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const srcPath = path.join(src, entry.name);
@@ -55,68 +56,48 @@ execSync('npx @tailwindcss/cli -i ./src/styles/input.css -o ./dist/assets/styles
   cwd: ROOT,
 });
 
-// 3. Copy static assets
+// 3. Copy static assets (images, videos, logo, main.js)
 copyDir(path.join(ROOT, 'src', 'assets', 'images'), path.join(DIST, 'assets', 'images'));
+copyDir(path.join(ROOT, 'src', 'assets', 'videos'), path.join(DIST, 'assets', 'videos'));
 fs.copyFileSync(path.join(ROOT, 'src', 'assets', 'logo.svg'), path.join(DIST, 'assets', 'logo.svg'));
 fs.copyFileSync(path.join(ROOT, 'src', 'js', 'main.js'), path.join(DIST, 'assets', 'main.js'));
 
-// 4. Generate all English & Amharic pages
-const sitemapPairs = [];
+// 4. Generate all pages
+const routes = [];
 
-function registerPair(enPath, amPath, renderEn, renderAm) {
-  writeRoute(enPath, renderEn());
-  writeRoute(amPath, renderAm());
-  sitemapPairs.push({ en: enPath, am: amPath });
+function register(routePath, renderFn) {
+  writeRoute(routePath, renderFn());
+  routes.push(routePath);
 }
 
-registerPair('/', '/am/', () => buildHomePage('en'), () => buildHomePage('am'));
-registerPair('/about/', '/am/about/', () => buildAboutPage('en'), () => buildAboutPage('am'));
-registerPair('/services/', '/am/services/', () => buildServicesIndexPage('en'), () => buildServicesIndexPage('am'));
-registerPair('/supplies/', '/am/supplies/', () => buildSuppliesPage('en'), () => buildSuppliesPage('am'));
-registerPair('/guides/', '/am/guides/', () => buildGuidesIndexPage('en'), () => buildGuidesIndexPage('am'));
-registerPair('/contact/', '/am/contact/', () => buildContactPage('en'), () => buildContactPage('am'));
+register('/', buildHomePage);
+register('/about/', buildAboutPage);
+register('/services/', buildServicesIndexPage);
+register('/supplies/', buildSuppliesPage);
+register('/guides/', buildGuidesIndexPage);
+register('/contact/', buildContactPage);
 
 for (const service of SERVICES) {
-  registerPair(
-    `/services/${service.slug}/`,
-    `/am/services/${service.slug}/`,
-    () => buildServiceDetailPage(service, 'en'),
-    () => buildServiceDetailPage(service, 'am')
-  );
+  register(`/services/${service.slug}/`, () => buildServiceDetailPage(service));
 }
 
 for (const guide of GUIDES) {
-  registerPair(
-    `/guides/${guide.slug}/`,
-    `/am/guides/${guide.slug}/`,
-    () => buildGuideArticlePage(guide, 'en'),
-    () => buildGuideArticlePage(guide, 'am')
-  );
+  register(`/guides/${guide.slug}/`, () => buildGuideArticlePage(guide));
 }
 
-// Custom 404
 writeRoute('/404.html', build404Page());
 
-// 5. Generate XML Sitemap with hreflang annotations
+// 5. Generate XML Sitemap
 const today = new Date().toISOString().split('T')[0];
-const urlEntries = [];
-for (const pair of sitemapPairs) {
-  const enUrl = `${SITE.domain}${pair.en}`;
-  const amUrl = `${SITE.domain}${pair.am}`;
-  for (const loc of [enUrl, amUrl]) {
-    urlEntries.push(`  <url>
-    <loc>${loc}</loc>
+const urlEntries = routes.map(
+  (r) => `  <url>
+    <loc>${SITE.domain}${r}</loc>
     <lastmod>${today}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />
-    <xhtml:link rel="alternate" hreflang="am" href="${amUrl}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />
-  </url>`);
-  }
-}
+  </url>`
+);
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urlEntries.join('\n')}
 </urlset>
 `;
@@ -130,7 +111,7 @@ Sitemap: ${SITE.domain}/sitemap.xml
 `;
 fs.writeFileSync(path.join(DIST, 'robots.txt'), robotsTxt, 'utf8');
 
-// 7. Generate Apache .htaccess for Plesk (404 handler, compression, caching, security headers)
+// 7. Generate Apache .htaccess for Plesk
 const htaccess = `# TOM Animal Clinic - Static Site Apache Rules for Plesk
 ErrorDocument 404 /404.html
 
@@ -142,6 +123,7 @@ ErrorDocument 404 /404.html
   ExpiresActive On
   ExpiresByType image/webp "access plus 6 months"
   ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType video/mp4 "access plus 1 month"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
 </IfModule>
@@ -154,5 +136,4 @@ ErrorDocument 404 /404.html
 `;
 fs.writeFileSync(path.join(DIST, '.htaccess'), htaccess, 'utf8');
 
-console.log(`Build complete! Generated ${sitemapPairs.length * 2} bilingual pages + 404.html, sitemap.xml, robots.txt, and .htaccess in dist/.`);
-
+console.log(`Build complete! Generated ${routes.length} pages + 404.html, sitemap.xml, robots.txt, and .htaccess in dist/.`);
