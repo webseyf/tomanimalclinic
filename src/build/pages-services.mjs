@@ -7,7 +7,7 @@ const SERVICE_IMAGES = {
   vaccination: '/assets/images/vaccination-care-800.webp',
   surgery: '/assets/images/facility-surgery-800.webp',
   grooming: '/assets/images/grooming-care-800.webp',
-  'home-visits': '/assets/images/hero-vet-800.webp',
+  'home-visits': '/assets/images/clinic-exterior-van-800.webp',
   'reproductive-care': '/assets/images/cat-care-800.webp',
 };
 

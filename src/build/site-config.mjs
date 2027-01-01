@@ -15,7 +15,11 @@ export const SITE = {
   locationAm: 'ሲኤምሲ (CMC)፣ አዲስ አበባ',
   hours: 'Daily: 8:00 AM – 6:00 PM',
   hoursAm: 'በየቀኑ 8:00 AM – 6:00 PM',
-  mapsHref: 'https://www.google.com/maps/search/?api=1&query=Tom+Vet+Clinic+CMC+Addis+Ababa+Ethiopia',
+  latitude: 9.0140544,
+  longitude: 38.8374782,
+  mapsHref: 'https://www.google.com/maps/place/Tom+veternary+clinic+Addis+Ababa/@9.0140544,38.6850429,27524m/data=!3m1!1e3!4m10!1m2!2m1!1stom+vet+clinic!3m6!1s0x164b9bf570ec51d7:0x8ed236241c4151fa!8m2!3d9.0140544!4d38.8374782!15sCg50b20gdmV0IGNsaW5pY1oQIg50b20gdmV0IGNsaW5pY5IBD2FuaW1hbF9ob3NwaXRhbJoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyNUtNRTlIYUZoT1NGSlZaRVJrYzJNeWJERmhSVlpYWVVka1NGSnVZeEFC4AEA-gEECFkQOQ!16s%2Fg%2F11m5d0y_s0!5m1!1e2?entry=ttu',
+  mapsEmbedHref: 'https://maps.google.com/maps?q=9.0140544,38.8374782&z=16&output=embed',
+  googleReviewHref: 'https://share.google/dFIjiakFbwWnyaXsO',
   // Set your real Google Analytics 4 ID (e.g. 'G-XXXXXXXXXX') and Google Search Console meta content before publishing:
   ga4Id: '',
   gscVerification: '',

@@ -35,7 +35,7 @@ export function buildHomePage() {
     vaccination: '/assets/images/vaccination-care-800.webp',
     surgery: '/assets/images/facility-surgery-800.webp',
     grooming: '/assets/images/grooming-care-800.webp',
-    'home-visits': '/assets/images/legacy-clinic-800.webp',
+    'home-visits': '/assets/images/clinic-exterior-van-800.webp',
     'reproductive-care': '/assets/images/cat-care-800.webp',
   };
 
@@ -338,24 +338,69 @@ export function buildHomePage() {
       </div>
     </section>
 
-    <!-- Final Contact / Directions CTA -->
+    <!-- Meet Our Team & Clinic Exterior / Mobile Van -->
     <section class="section-padding bg-slate-50 border-t border-slate-200/70">
-      <div class="container-site">
-        <div class="rounded-2xl border border-teal-200 bg-teal-50/70 p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <div class="space-y-3 max-w-2xl">
-            <span class="block text-xs font-bold uppercase tracking-wider text-teal-700">ዛሬውኑ ያግኙን • Visit Us in CMC</span>
+      <div class="container-site grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-md bg-white aspect-[3/4]">
+            <img src="/assets/images/clinic-team-800.webp" alt="Veterinary team at TOM Animal Clinic reception in Addis Ababa" width="800" height="1066" loading="lazy" class="h-full w-full object-cover">
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <span class="block text-xs font-bold uppercase tracking-wider text-teal-700">የክሊኒካችን ቡድን • Our Team &amp; Mobile Clinic</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900">
+            Friendly Veterinary Care — At Our CMC Clinic or Your Doorstep
+          </h2>
+          <p class="text-slate-600 leading-relaxed">
+            Whether you bring your dog or cat to our CMC clinic or book a home-to-home visit in Addis Ababa, our team takes time to listen, examine gently, and guide you clearly.
+          </p>
+          <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm bg-white aspect-[16/9]">
+            <img src="/assets/images/clinic-exterior-van-1200.webp" alt="TOM Veterinary Clinic storefront and mobile veterinary service van in Addis Ababa" width="1200" height="675" loading="lazy" class="h-full w-full object-cover">
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="${SITE.phoneHref}" data-track-location="team_section" class="btn-primary">Call ${SITE.phoneDisplay}</a>
+            <a href="/services/home-visits/" class="btn-outline">Home-to-Home Vet Visits &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews, Feedback & Live CMC Map -->
+    <section class="section-padding bg-white border-t border-slate-200/70">
+      <div class="container-site grid gap-8 lg:grid-cols-12 lg:items-stretch">
+        <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-teal-200 bg-teal-50/60 p-8 space-y-6">
+          <div class="space-y-3">
+            <span class="block text-xs font-bold uppercase tracking-wider text-teal-700">የደንበኞች አስተያየት • Google Reviews &amp; Location</span>
             <h2 class="text-2xl sm:text-3xl font-bold text-navy-900">
-              Need Veterinary Advice or Planning a Visit?
+              Visit Us in CMC or Share Your Feedback
             </h2>
-            <p class="text-slate-700">
-              Open daily from 8:00 AM to 6:00 PM in CMC, Addis Ababa. Call or WhatsApp us at <strong>${SITE.phoneDisplay}</strong> before arriving for urgent cases or to request a home visit.
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Visited TOM Animal Clinic with your pet? Read verified Google Maps reviews from Addis Ababa pet owners or share your experience directly on Google.
             </p>
+            <div class="pt-2 space-y-1.5 text-sm text-slate-800">
+              <p><strong>Location:</strong> ${SITE.location} (${SITE.locationAm})</p>
+              <p><strong>Hours:</strong> ${SITE.hours}</p>
+              <p><strong>Phone / WhatsApp:</strong> <a href="${SITE.phoneHref}" class="font-semibold text-teal-700 underline">${SITE.phoneDisplay}</a></p>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-3 shrink-0">
-            <a href="${SITE.phoneHref}" data-track-location="final_cta" class="btn-primary">Call ${SITE.phoneDisplay}</a>
-            <a href="${SITE.whatsappHref}" target="_blank" rel="noopener noreferrer" data-track-location="final_cta" class="btn-navy">WhatsApp</a>
-            <a href="${SITE.mapsHref}" target="_blank" rel="noopener noreferrer" data-track-location="final_cta" class="btn-outline">Directions</a>
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3">
+            <a href="${SITE.googleReviewHref}" target="_blank" rel="noopener noreferrer" data-track-location="google_review" class="btn-primary text-center">
+              Leave a Google Review (አስተያየት ይስጡ)
+            </a>
+            <a href="${SITE.mapsHref}" target="_blank" rel="noopener noreferrer" data-track-location="final_cta" class="btn-navy text-center">
+              Read Reviews &amp; Open Directions
+            </a>
           </div>
+        </div>
+        <div class="lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200 shadow-sm min-h-[340px] bg-slate-100">
+          <iframe
+            title="TOM Animal Clinic Location in CMC, Addis Ababa"
+            src="${SITE.mapsEmbedHref}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="h-full w-full min-h-[340px] border-0"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
     </section>
@@ -402,6 +447,9 @@ export function buildAboutPage() {
         </div>
 
         <aside class="lg:col-span-5 space-y-6">
+          <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm aspect-[3/4]">
+            <img src="/assets/images/clinic-team-800.webp" alt="TOM Animal Clinic veterinary doctors in Addis Ababa" width="800" height="1066" loading="lazy" class="h-full w-full object-cover">
+          </div>
           <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm aspect-square">
             <img src="/assets/images/facility-lab-800.webp" alt="TOM Animal Clinic diagnostic laboratory in CMC, Addis Ababa" width="800" height="800" loading="lazy" class="h-full w-full object-cover">
           </div>
@@ -572,11 +620,27 @@ export function buildContactPage() {
               <a href="${SITE.mapsHref}" target="_blank" rel="noopener noreferrer" data-track-location="contact_directions" class="btn-primary w-full text-center">
                 Open Directions in Google Maps
               </a>
+              <a href="${SITE.googleReviewHref}" target="_blank" rel="noopener noreferrer" data-track-location="contact_review" class="btn-outline w-full text-center">
+                Leave a Google Review (አስተያየት ይስጡ)
+              </a>
               <p class="text-xs text-slate-500 text-center">
                 Companion website: <a href="${SITE.legacyDomain}/" target="_blank" rel="noopener" class="text-teal-700 underline">tomvetclinic.com</a>
               </p>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="container-site mt-10">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm bg-slate-100 h-80 sm:h-96">
+          <iframe
+            title="TOM Animal Clinic Google Map in CMC, Addis Ababa"
+            src="${SITE.mapsEmbedHref}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="h-full w-full border-0"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
     </section>

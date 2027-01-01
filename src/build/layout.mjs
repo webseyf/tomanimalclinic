@@ -40,6 +40,12 @@ function buildClinicJsonLd() {
       addressLocality: 'Addis Ababa',
       addressCountry: 'ET',
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: SITE.latitude,
+      longitude: SITE.longitude,
+    },
+    hasMap: SITE.mapsHref,
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
